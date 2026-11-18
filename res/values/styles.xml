@@ -89,12 +89,6 @@
         <item name="android:popupMenuStyle">@style/PopupMenuStyle</item>
     </style>
 
-    <style name="LaunchScreenTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
-        <item name="android:windowBackground">@drawable/quantum_launchscreen_contacts</item>
-        <item name="colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="colorPrimary">@color/primary_color</item>
-    </style>
-
     <style name="PeopleActivityTheme" parent="@style/PeopleThemeAppCompat">
         <item name="android:forceDarkAllowed">true</item>
         <item name="windowActionBar">false</item>

@@ -13,6 +13,8 @@ import android.provider.ContactsContract;
 import android.provider.ContactsContract.RawContacts;
 import android.widget.Toast;
 
+import androidx.core.os.BundleCompat;
+
 import com.android.contacts.AppCompatContactsActivity;
 import com.android.contacts.ContactSaveService;
 import com.android.contacts.R;
@@ -280,7 +282,8 @@ public class ContactEditorSpringBoardActivity extends AppCompatContactsActivity 
     @Override
     protected void onRestoreInstanceState(Bundle savedInstanceState) {
         super.onRestoreInstanceState(savedInstanceState);
-        mResult = savedInstanceState.getParcelable(KEY_RAW_CONTACTS_METADATA);
+        mResult = BundleCompat.getParcelable(savedInstanceState, KEY_RAW_CONTACTS_METADATA,
+                RawContactsMetadata.class);
     }
 
     private long[][] getRawContactIds() {

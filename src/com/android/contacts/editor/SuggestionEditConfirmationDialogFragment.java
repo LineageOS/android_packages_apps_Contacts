@@ -21,7 +21,9 @@ import android.app.DialogFragment;
 import android.content.DialogInterface;
 import android.net.Uri;
 import android.os.Bundle;
+
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.os.BundleCompat;
 
 import com.android.contacts.R;
 
@@ -53,8 +55,8 @@ public class SuggestionEditConfirmationDialogFragment extends DialogFragment {
                             public void onClick(DialogInterface dialog, int whichButton) {
                                 final ContactEditorFragment targetFragment =
                                         (ContactEditorFragment) getTargetFragment();
-                                final Uri contactUri =
-                                        getArguments().getParcelable(ARG_CONTACT_URI);
+                                final Uri contactUri = BundleCompat.getParcelable(
+                                        getArguments(), ARG_CONTACT_URI, Uri.class);
                                 final long rawContactId =
                                         getArguments().getLong(ARG_RAW_CONTACT_ID);
                                 targetFragment.doEditSuggestedContact(contactUri, rawContactId);

@@ -27,10 +27,12 @@ import android.content.OperationApplicationException;
 import android.os.AsyncTask;
 import android.os.IBinder;
 import android.os.RemoteException;
+import android.util.TimingLogger;
+
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.IntentCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import android.util.TimingLogger;
 
 import com.android.contacts.activities.PeopleActivity;
 import com.android.contacts.database.SimContactDao;
@@ -174,9 +176,11 @@ public class SimImportService extends Service {
     }
 
     private ImportTask createTaskForIntent(Intent intent, int startId) {
-        final AccountWithDataSet targetAccount = intent.getParcelableExtra(EXTRA_ACCOUNT);
+        final AccountWithDataSet targetAccount = IntentCompat.getParcelableExtra(
+                intent, EXTRA_ACCOUNT, AccountWithDataSet.class);
         final ArrayList<SimContact> contacts =
-                intent.getParcelableArrayListExtra(EXTRA_SIM_CONTACTS);
+                IntentCompat.getParcelableArrayListExtra(
+                        intent, EXTRA_SIM_CONTACTS, SimContact.class);
 
         final int subscriptionId = intent.getIntExtra(EXTRA_SIM_SUBSCRIPTION_ID,
                 SimCard.NO_SUBSCRIPTION_ID);

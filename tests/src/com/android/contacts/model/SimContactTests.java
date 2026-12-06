@@ -20,6 +20,7 @@ import static org.junit.Assert.assertThat;
 
 import android.os.Parcel;
 
+import androidx.core.os.ParcelCompat;
 import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
 
@@ -47,8 +48,8 @@ public class SimContactTests {
         final Parcel parcel = Parcel.obtain();
         parcel.writeParcelable(contact, 0);
         parcel.setDataPosition(0);
-        final SimContact unparceled = parcel.readParcelable(
-                SimContact.class.getClassLoader());
+        final SimContact unparceled = ParcelCompat.readParcelable(
+                parcel, SimContact.class.getClassLoader(), SimContact.class);
         assertThat(unparceled, equalTo(contact));
         parcel.recycle();
     }

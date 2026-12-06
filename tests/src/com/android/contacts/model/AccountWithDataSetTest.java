@@ -20,6 +20,7 @@ import android.os.Bundle;
 import android.test.AndroidTestCase;
 import android.test.MoreAsserts;
 
+import androidx.core.os.BundleCompat;
 import androidx.test.filters.SmallTest;
 
 import com.android.contacts.model.account.AccountWithDataSet;
@@ -113,9 +114,12 @@ public class AccountWithDataSetTest extends AndroidTestCase {
         b.putParcelable("a2", a2);
         b.putParcelable("a3", a3);
 
-        AccountWithDataSet a1r = b.getParcelable("a1");
-        AccountWithDataSet a2r = b.getParcelable("a2");
-        AccountWithDataSet a3r = b.getParcelable("a3");
+        AccountWithDataSet a1r = BundleCompat.getParcelable(
+                b, "a1", AccountWithDataSet.class);
+        AccountWithDataSet a2r = BundleCompat.getParcelable(
+                b, "a2", AccountWithDataSet.class);
+        AccountWithDataSet a3r = BundleCompat.getParcelable(
+                b, "a3", AccountWithDataSet.class);
 
         assertEquals(a1, a1r);
         assertEquals(a2, a2r);

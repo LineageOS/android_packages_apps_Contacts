@@ -17,13 +17,15 @@ package com.android.contacts.editor;
 
 import android.content.Context;
 import android.os.Bundle;
-import androidx.annotation.NonNull;
-import androidx.annotation.StringRes;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ImageView;
 import android.widget.ListPopupWindow;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
+import androidx.core.os.BundleCompat;
 
 import com.android.contacts.R;
 import com.android.contacts.model.account.AccountInfo;
@@ -119,7 +121,8 @@ public class AccountHeaderPresenter {
     public void onRestoreInstanceState(Bundle savedInstanceState) {
         if (savedInstanceState == null) return;
         if (mCurrentAccount == null) {
-            mCurrentAccount = savedInstanceState.getParcelable(KEY_SELECTED_ACCOUNT);
+            mCurrentAccount = BundleCompat.getParcelable(
+                    savedInstanceState, KEY_SELECTED_ACCOUNT, AccountWithDataSet.class);
         }
         updateDisplayedAccount();
     }

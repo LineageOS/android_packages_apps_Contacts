@@ -18,7 +18,7 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="applicationLabel" msgid="8908212014470937609">"Kontakti"</string>
     <string name="contactsList" msgid="4456188358262700898">"Kontakti"</string>
-    <string name="shortcut_add_contact" msgid="7949342235528657981">"Dodaj kontakt"</string>
+    <string name="shortcut_add_contact" msgid="7949342235528657981">"Dodajte kontakt"</string>
     <string name="shortcutContact" msgid="8009736387364461511">"Kontakt"</string>
     <string name="shortcutDialContact" msgid="155367248069127153">"Direktno biranje"</string>
     <string name="shortcutMessageContact" msgid="9123517151981679277">"Direktna poruka"</string>
@@ -389,7 +389,7 @@
     <string name="exporting_vcard_finished_title" msgid="1984393609140969504">"Izvoz fajla <xliff:g id="FILENAME">%s</xliff:g> je završen."</string>
     <string name="exporting_vcard_finished_title_fallback" msgid="9029067439586573959">"Izvoz kontakata je završen."</string>
     <string name="exporting_vcard_finished_toast" msgid="5463125514187187782">"Izvoz kontakata je završen. Kliknite obavještenje da podijelite kontakte."</string>
-    <string name="touch_to_share_contacts" msgid="7678194978416052577">"Dodirnite da podijelite kontakte."</string>
+    <string name="touch_to_share_contacts" msgid="7678194978416052577">"Dodirnite za dijeljenje kontakata."</string>
     <string name="exporting_vcard_canceled_title" msgid="1287529222628052526">"Izvoz fajla <xliff:g id="FILENAME">%s</xliff:g> je otkazan."</string>
     <string name="exporting_contact_list_title" msgid="6599904516394311592">"Izvoz podataka kontakta u toku"</string>
     <string name="exporting_contact_list_message" msgid="6253904938452184387">"Podaci kontakta se izvoze."</string>

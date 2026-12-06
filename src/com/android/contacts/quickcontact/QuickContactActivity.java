@@ -94,6 +94,7 @@ import android.view.WindowManager;
 import android.widget.Toast;
 import android.widget.Toolbar;
 
+import androidx.core.content.IntentCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.core.os.BuildCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -869,8 +870,8 @@ public class QuickContactActivity extends ContactsActivity {
                 joinAggregate(ContentUris.parseId(data.getData()));
             }
         } else if (requestCode == REQUEST_CODE_PICK_RINGTONE && data != null) {
-            final Uri pickedUri =
-                    data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+            final Uri pickedUri = IntentCompat.getParcelableExtra(
+                    data, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri.class);
             onRingtonePicked(pickedUri);
         }
     }

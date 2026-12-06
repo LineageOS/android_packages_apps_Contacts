@@ -389,7 +389,7 @@
     <string name="exporting_vcard_finished_title" msgid="1984393609140969504">"Exportação concluída de <xliff:g id="FILENAME">%s</xliff:g>."</string>
     <string name="exporting_vcard_finished_title_fallback" msgid="9029067439586573959">"A exportação dos contatos foi concluída."</string>
     <string name="exporting_vcard_finished_toast" msgid="5463125514187187782">"A exportação dos contatos foi concluída. Clique na notificação para compartilhar contatos."</string>
-    <string name="touch_to_share_contacts" msgid="7678194978416052577">"Toque para compartilhar contatos."</string>
+    <string name="touch_to_share_contacts" msgid="7678194978416052577">"Aproxime para Compartilhar contatos."</string>
     <string name="exporting_vcard_canceled_title" msgid="1287529222628052526">"Exportação de <xliff:g id="FILENAME">%s</xliff:g> cancelada."</string>
     <string name="exporting_contact_list_title" msgid="6599904516394311592">"Exportando dados do contato"</string>
     <string name="exporting_contact_list_message" msgid="6253904938452184387">"Os dados dos contatos estão sendo exportados."</string>

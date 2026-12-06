@@ -16,6 +16,8 @@ import android.widget.ImageView;
 import android.widget.ListAdapter;
 import android.widget.TextView;
 
+import androidx.core.os.BundleCompat;
+
 import com.android.contacts.ContactPhotoManager;
 import com.android.contacts.R;
 import com.android.contacts.activities.ContactSelectionActivity;
@@ -25,8 +27,6 @@ import com.android.contacts.list.UiIntentActions;
 import com.android.contacts.logging.EditorEvent;
 import com.android.contacts.logging.Logger;
 import com.android.contacts.model.AccountTypeManager;
-import com.android.contacts.model.account.AccountDisplayInfo;
-import com.android.contacts.model.account.AccountDisplayInfoFactory;
 import com.android.contacts.model.account.AccountInfo;
 import com.android.contacts.model.account.AccountType;
 import com.android.contacts.model.account.AccountWithDataSet;
@@ -171,7 +171,8 @@ public class PickRawContactDialogFragment extends DialogFragment {
             throw new IllegalArgumentException("Dialog created with no arguments");
         }
 
-        final RawContactsMetadata metadata = args.getParcelable(ARGS_RAW_CONTACTS_METADATA);
+        final RawContactsMetadata metadata = BundleCompat.getParcelable(
+                args, ARGS_RAW_CONTACTS_METADATA, RawContactsMetadata.class);
         if (metadata == null) {
             throw new IllegalArgumentException("Dialog created with null RawContactsMetadata");
         }

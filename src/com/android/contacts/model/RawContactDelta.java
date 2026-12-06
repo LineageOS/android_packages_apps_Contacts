@@ -23,6 +23,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.core.os.ParcelCompat;
 import android.provider.BaseColumns;
 import android.provider.ContactsContract.Data;
 import android.provider.ContactsContract.Profile;
@@ -629,10 +630,11 @@ public class RawContactDelta implements Parcelable {
     public void readFromParcel(Parcel source) {
         final ClassLoader loader = getClass().getClassLoader();
         final int size = source.readInt();
-        mValues = source.<ValuesDelta> readParcelable(loader);
-        mContactsQueryUri = source.<Uri> readParcelable(loader);
+        mValues = ParcelCompat.readParcelable(source, loader, ValuesDelta.class);
+        mContactsQueryUri = ParcelCompat.readParcelable(source, null, Uri.class);
         for (int i = 0; i < size; i++) {
-            final ValuesDelta child = source.<ValuesDelta> readParcelable(loader);
+            final ValuesDelta child = ParcelCompat.readParcelable(
+                    source, loader, ValuesDelta.class);
             this.addEntry(child);
         }
     }

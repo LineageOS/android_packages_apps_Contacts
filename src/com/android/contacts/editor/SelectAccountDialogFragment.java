@@ -26,12 +26,15 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.core.os.BundleCompat;
+
 import com.android.contacts.R;
 import com.android.contacts.model.AccountTypeManager;
 import com.android.contacts.model.account.AccountInfo;
 import com.android.contacts.model.account.AccountWithDataSet;
 import com.android.contacts.model.account.AccountsLoader;
 import com.android.contacts.util.AccountsListAdapter;
+
 import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
 
@@ -83,8 +86,8 @@ public final class SelectAccountDialogFragment extends DialogFragment
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         final Bundle args = getArguments();
-        AccountTypeManager.AccountFilter filter =
-            (AccountTypeManager.AccountFilter) args.getSerializable(KEY_LIST_FILTER);
+        AccountTypeManager.AccountFilter filter = BundleCompat.getSerializable(
+                args, KEY_LIST_FILTER, AccountTypeManager.AccountFilter.class);
         if (filter == null) {
             mFilter = AccountTypeManager.AccountFilter.ALL;
         } else if (filter == AccountTypeManager.AccountFilter.CONTACTS_INSERTABLE) {

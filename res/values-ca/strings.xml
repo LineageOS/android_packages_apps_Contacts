@@ -18,7 +18,7 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="applicationLabel" msgid="8908212014470937609">"Contactes"</string>
     <string name="contactsList" msgid="4456188358262700898">"Contactes"</string>
-    <string name="shortcut_add_contact" msgid="7949342235528657981">"Afegeix un contacte"</string>
+    <string name="shortcut_add_contact" msgid="7949342235528657981">"Afegeix contacte"</string>
     <string name="shortcutContact" msgid="8009736387364461511">"Contacte"</string>
     <string name="shortcutDialContact" msgid="155367248069127153">"Marcatge directe"</string>
     <string name="shortcutMessageContact" msgid="9123517151981679277">"Missatge directe"</string>
@@ -187,7 +187,7 @@
     <string name="contact_editor_add_linked_contact" msgid="2895453741206196138">"Afegeix"</string>
     <string name="contact_editor_unlink_contacts" msgid="8399419729744305687">"Desenllaça"</string>
     <string name="add_account" msgid="3071396624500839020">"Afegeix compte"</string>
-    <string name="add_new_account" msgid="573368229646104110">"Afegeix compte"</string>
+    <string name="add_new_account" msgid="573368229646104110">"Afegeix un compte nou"</string>
     <string name="menu_export_database" msgid="1658249125751926885">"Exporta els fitxers de la base de dades"</string>
     <string name="action_menu_add_new_contact_button" msgid="1201339383074001291">"Crea un contacte"</string>
     <string name="expanding_entry_card_view_see_more" msgid="6636033205952561590">"Mostra\'n més"</string>

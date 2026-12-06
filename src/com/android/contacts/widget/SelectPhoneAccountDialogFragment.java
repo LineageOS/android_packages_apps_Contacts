@@ -39,6 +39,8 @@ import android.widget.LinearLayout;
 import android.widget.ListAdapter;
 import android.widget.TextView;
 
+import androidx.core.os.BundleCompat;
+
 import com.android.contacts.R;
 import com.android.contacts.compat.PhoneAccountCompat;
 import com.android.contacts.compat.PhoneNumberUtilsCompat;
@@ -127,8 +129,8 @@ public class SelectPhoneAccountDialogFragment extends DialogFragment {
         protected void onReceiveResult(int resultCode, Bundle resultData) {
             if (resultCode == RESULT_SELECTED) {
                 onPhoneAccountSelected(
-                        (PhoneAccountHandle) resultData.getParcelable(
-                                EXTRA_SELECTED_ACCOUNT_HANDLE),
+                        BundleCompat.getParcelable(resultData,
+                                EXTRA_SELECTED_ACCOUNT_HANDLE, PhoneAccountHandle.class),
                         resultData.getBoolean(EXTRA_SET_DEFAULT));
             } else if (resultCode == RESULT_DISMISSED) {
                 onDialogDismissed();
@@ -151,8 +153,10 @@ public class SelectPhoneAccountDialogFragment extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         mTitleResId = getArguments().getInt(ARG_TITLE_RES_ID);
         mCanSetDefault = getArguments().getBoolean(ARG_CAN_SET_DEFAULT);
-        mAccountHandles = getArguments().getParcelableArrayList(ARG_ACCOUNT_HANDLES);
-        mListener = getArguments().getParcelable(ARG_LISTENER);
+        mAccountHandles = BundleCompat.getParcelableArrayList(
+                getArguments(), ARG_ACCOUNT_HANDLES, PhoneAccountHandle.class);
+        mListener = BundleCompat.getParcelable(
+                getArguments(), ARG_LISTENER, SelectPhoneAccountListener.class);
         if (savedInstanceState != null) {
             mIsDefaultChecked = savedInstanceState.getBoolean(ARG_IS_DEFAULT_CHECKED);
         }

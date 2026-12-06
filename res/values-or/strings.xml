@@ -18,7 +18,7 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="applicationLabel" msgid="8908212014470937609">"କଣ୍ଟାକ୍ଟ"</string>
     <string name="contactsList" msgid="4456188358262700898">"ଯୋଗାଯୋଗ"</string>
-    <string name="shortcut_add_contact" msgid="7949342235528657981">"ଯୋଗାଯୋଗକୁ ଯୋଗ କରନ୍ତୁ"</string>
+    <string name="shortcut_add_contact" msgid="7949342235528657981">"କଣ୍ଟାକ୍ଟକୁ ଯୋଗ କରନ୍ତୁ"</string>
     <string name="shortcutContact" msgid="8009736387364461511">"କଣ୍ଟାକ୍ଟ"</string>
     <string name="shortcutDialContact" msgid="155367248069127153">"ଡାଇରେକ୍ଟ କଲ୍ କରନ୍ତୁ"</string>
     <string name="shortcutMessageContact" msgid="9123517151981679277">"ଡାଇରେକ୍ଟ ମେସେଜ୍‍ ପଠାନ୍ତୁ"</string>
@@ -83,7 +83,7 @@
     <string name="multipleContactDeleteConfirmation" msgid="2970218685653877287">"ଏହି ଯୋଗାଯୋଗଙ୍କୁ ଡିଲିଟ୍ କଲେ ଏକାଧିକ ଆକାଉଣ୍ଟରୁ ବିବରଣୀ ଡିଲିଟ୍ ହୋଇଯିବ।"</string>
     <string name="deleteConfirmation" msgid="3727809366015979585">"ଏହି ଯୋଗାଯୋଗଙ୍କୁ ଡିଲିଟ୍ କରିବେ?"</string>
     <string name="deleteConfirmation_positive_button" msgid="1604511403421785160">"ଡିଲିଟ୍ କରନ୍ତୁ"</string>
-    <string name="invalidContactMessage" msgid="6204402264821083362">"ଏଭଳି କୌଣସି ଯୋଗାଯୋଗ ନାହାନ୍ତି।"</string>
+    <string name="invalidContactMessage" msgid="6204402264821083362">"ଏହି କଣ୍ଟାକ୍ଟ ନାହାଁନ୍ତି।"</string>
     <string name="createContactShortcutSuccessful_NoName" msgid="532242135930208299">"ହୋମ୍‌ ସ୍କ୍ରୀନରେ ଯୋଗାଯୋଗଙ୍କୁ ଯୋଡ଼ାଗଲା"</string>
     <string name="createContactShortcutSuccessful" msgid="6980032407920515698">"ହୋମ୍ ସ୍କ୍ରୀନରେ <xliff:g id="NAME">%s</xliff:g>ଙ୍କୁ ଯୋଡ଼ାଗଲା।"</string>
     <string name="photoPickerNotFoundText" msgid="6535222297923110991">"ଡିଭାଇସ୍‍ରେ କୌଣସି ଛବି ନାହିଁ।"</string>
@@ -91,8 +91,8 @@
     <string name="customLabelPickerTitle" msgid="816694850254307154">"କଷ୍ଟମ୍‍ ଲେବଲ୍‍ ନାମ"</string>
     <string name="removePhoto" msgid="1190099414600730001">"ଫଟୋ କାଢ଼ନ୍ତୁ"</string>
     <string name="noContacts" msgid="3030512741779213810">"ଆପଣଙ୍କ ଯୋଗାଯୋଗ ତାଲିକା ଖାଲି ଅଛି"</string>
-    <string name="emptyGroup" msgid="8598261660865081152">"ଏହି ଲେବଲ୍‍ ସହ କୌଣସି ଯୋଗାଯୋଗ ନାହାନ୍ତି"</string>
-    <string name="emptyAccount" msgid="7450843210977018582">"ଏହି ଆକାଉଣ୍ଟରେ କୌଣସି ଯୋଗାଯୋଗ ନାହାନ୍ତି"</string>
+    <string name="emptyGroup" msgid="8598261660865081152">"ଏହି ଲେବଲ ସହ କୌଣସି କଣ୍ଟାକ୍ଟ ନାହାଁନ୍ତି"</string>
+    <string name="emptyAccount" msgid="7450843210977018582">"ଏହି ଆକାଉଣ୍ଟରେ କୌଣସି କଣ୍ଟାକ୍ଟ ନାହାଁନ୍ତି"</string>
     <string name="emptyMainList" msgid="3266182207039677163">"ଆପଣଙ୍କ ଯୋଗାଯୋଗ ତାଲିକା ଖାଲି ଅଛି"</string>
     <string name="contactSavedNamedToast" msgid="3067050290584834386">"<xliff:g id="DISPLAY_NAME">%s</xliff:g>ଙ୍କୁ ସେଭ୍ କରାଗଲା"</string>
     <string name="contactSavedToast" msgid="4370392215196995301">"ଯୋଗାଯୋଗଙ୍କୁ ସେଭ୍‍ କରାଗଲା"</string>
@@ -279,7 +279,7 @@
     <string name="clearFrequentsConfirmation" msgid="2120741757522063938">"ଆପଣଙ୍କୁ ଯୋଗାଯୋଗ ଏବଂ ଫୋନ୍ ଆପ୍‌ରୁ ପ୍ରାୟତଃ ସମ୍ପର୍କ କରାଯାଉଥିବା ସୂଚୀକୁ ଡିଲିଟ୍ କରିବା ସହ ନିଜ ଇମେଲ୍ ଆପ୍‌କୁ ନିଜର ଠିକଣା ପସନ୍ଦକୁ ମୂଳରୁ ଜାଣିବା ପାଇଁ ବାଧ୍ୟ କରିବାକୁ ହେବ।"</string>
     <string name="clearFrequentsProgress_title" msgid="8271935295080659743">"ପ୍ରାୟତଃ ସମ୍ପର୍କ କରାଯାଉଥିବାକୁ ଖାଲି କରାଯାଉଛି…"</string>
     <string name="status_available" msgid="8081626460682959098">"ଉପଲବ୍ଧ"</string>
-    <string name="status_away" msgid="2677693194455091315">"ନାହାନ୍ତି"</string>
+    <string name="status_away" msgid="2677693194455091315">"ଆୱେ"</string>
     <string name="status_busy" msgid="2759339190187696727">"ବ୍ୟସ୍ତ ଅଛନ୍ତି"</string>
     <string name="local_invisible_directory" msgid="5936234374879813300">"ଅନ୍ୟ"</string>
     <string name="directory_search_label" msgid="2602118204885565153">"ଡାଇରେକ୍ଟୋରୀ"</string>
@@ -355,7 +355,7 @@
     <string name="announce_expanded_fields" msgid="8410808184164186871">"ବିସ୍ତାର କରାଗଲା"</string>
     <string name="announce_collapsed_fields" msgid="7611318715383228182">"ସଂକୁଚିତ କରାଗଲା"</string>
     <string name="list_filter_all_accounts" msgid="6173785387972096770">"ସମସ୍ତ ଯୋଗାଯୋଗ"</string>
-    <string name="list_filter_all_starred" msgid="2582865760150432568">"ତାରାଙ୍କିତ"</string>
+    <string name="list_filter_all_starred" msgid="2582865760150432568">"ଷ୍ଟାର ଦିଆଯାଇଛି"</string>
     <string name="list_filter_customize" msgid="2368900508906139537">"କଷ୍ଟମାଇଜ୍‌ କରନ୍ତୁ"</string>
     <string name="list_filter_single" msgid="6003845379327432129">"ଯୋଗାଯୋଗ"</string>
     <string name="display_ungrouped" msgid="4823012484407759332">"ଅନ୍ୟ ସମସ୍ତ ଯୋଗାଯୋଗ"</string>
@@ -380,7 +380,7 @@
     <string name="fail_reason_unknown" msgid="3721044979355043778">"ଅଜଣା ତ୍ରୁଟି।"</string>
     <string name="fail_reason_could_not_open_file" msgid="6015509564074145162">"\"<xliff:g id="FILE_NAME">%1$s</xliff:g>\"କୁ ଖୋଲି ହେଲାନାହିଁ: <xliff:g id="EXACT_REASON">%2$s</xliff:g>।"</string>
     <string name="fail_reason_could_not_initialize_exporter" msgid="4145819808407973981">"ଏକ୍ସପୋର୍ଟର୍‌କୁ ଆରମ୍ଭ କରିହେଲା ନାହିଁ: \"<xliff:g id="EXACT_REASON">%s</xliff:g>\"."</string>
-    <string name="fail_reason_no_exportable_contact" msgid="487925011719622851">"ଏଠାରେ କୌଣସି ଏକ୍ସପୋର୍ଟଯୋଗ୍ୟ ଯୋଗାଯୋଗ ନାହାନ୍ତି।"</string>
+    <string name="fail_reason_no_exportable_contact" msgid="487925011719622851">"ଏଠାରେ କୌଣସି ଏକ୍ସପୋର୍ଟଯୋଗ୍ୟ କଣ୍ଟାକ୍ଟ ନାହାଁନ୍ତି।"</string>
     <string name="missing_required_permission" msgid="1308037728470791436">"ଆପଣ ଏକ ଆବଶ୍ୟକ ଅନୁମତିକୁ ଅକ୍ଷମ କରିଦେଇଛନ୍ତି।"</string>
     <string name="fail_reason_error_occurred_during_export" msgid="6179270404825288837">"ଏକ୍ସପୋର୍ଟ କରିବା ସମୟରେ ଏକ ତ୍ରୁଟି ଦେଖାଦେଲା: \"<xliff:g id="EXACT_REASON">%s</xliff:g>\"."</string>
     <string name="fail_reason_io_error" msgid="6364839914349999408">"I/O ତ୍ରୁଟି"</string>
@@ -434,7 +434,7 @@
     <string name="dialog_export" msgid="3497435010655060068">"ଯୋଗାଯୋଗ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ"</string>
     <string name="dialog_import" msgid="4590232235052756593">"ଏଠାରୁ ଯୋଗାଯୋଗ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ"</string>
     <string name="share_error" msgid="4854612167186185739">"ଏହି ଯୋଗାଯୋଗ ସେୟାର୍‍ କରିହେବ ନାହିଁ।"</string>
-    <string name="no_contact_to_share" msgid="6285287228557175749">"ସେୟାର୍‌ କରିବା ପାଇଁ କୌଣସି ଯୋଗାଯୋଗ ନାହାନ୍ତି"</string>
+    <string name="no_contact_to_share" msgid="6285287228557175749">"ସେୟାର କରିବା ପାଇଁ କୌଣସି କଣ୍ଟାକ୍ଟ ନାହାଁନ୍ତି।"</string>
     <string name="menu_contacts_filter" msgid="5854584270038139275">"ଡିସ୍‌ପ୍ଲେ ପାଇଁ ଯୋଗାଯୋଗ"</string>
     <string name="activity_title_contacts_filter" msgid="6340531582631006680">"ଡିସ୍‌ପ୍ଲେ କରିବା ପାଇଁ ଯୋଗାଯୋଗ"</string>
     <string name="custom_list_filter" msgid="2544327670202891979">"ଦୃଶ୍ୟ କୁ ଷ୍ଟମାଇଜ୍ କରନ୍ତୁ"</string>
@@ -471,7 +471,7 @@
     <string name="dynamic_shortcut_contact_removed_message" msgid="8331735243566193974">"ଯୋଗାଯୋଗଙ୍କୁ କାଢ଼ିଦିଆଯାଇଛି"</string>
     <string name="sim_import_button_text" msgid="2845608246304396009">"ଇମ୍ପୋର୍ଟ କରନ୍ତୁ"</string>
     <string name="sim_import_title_none_selected" msgid="3527680774575468781">"ଯୋଗାଯୋଗ ଚୟନ କରନ୍ତୁ"</string>
-    <string name="sim_import_empty_message" msgid="7238368542566545854">"ଆପଣଙ୍କ SIM କାର୍ଡରେ କୌଣସି ଯୋଗାଯୋଗ ନାହାନ୍ତି"</string>
+    <string name="sim_import_empty_message" msgid="7238368542566545854">"ଆପଣଙ୍କ SIM କାର୍ଡରେ କୌଣସି କଣ୍ଟାକ୍ଟ ନାହାଁନ୍ତି"</string>
     <string name="sim_import_contact_exists_toast" msgid="8423212007841229749">"ଏହି ଯୋଗାଯୋଗ ପୂର୍ବରୁ ଆପଣଙ୍କ ତାଲିକାରେ ଅଛି"</string>
     <string name="sim_import_success_toast_fmt" msgid="7645974841482481503">"{count,plural, =1{SIMରେ ଥିବା #ଟି ଯୋଗାଯୋଗକୁ ଇମ୍ପୋର୍ଟ କରାଯାଇଛି}other{SIMରେ ଥିବା #ଟି ଯୋଗାଯୋଗକୁ ଇମ୍ପୋର୍ଟ କରାଯାଇଛି}}"</string>
     <string name="sim_import_failed_toast" msgid="358117391138073786">"SIMରେ ଥିବା ଯୋଗାଯୋଗ ଇମ୍ପୋର୍ଟ କରିହେଲା ନାହିଁ"</string>

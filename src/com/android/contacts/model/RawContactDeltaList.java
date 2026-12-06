@@ -25,6 +25,7 @@ import android.content.EntityIterator;
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.core.os.ParcelCompat;
 import android.provider.ContactsContract.AggregationExceptions;
 import android.provider.ContactsContract.Contacts;
 import android.provider.ContactsContract.RawContacts;
@@ -421,12 +422,11 @@ public class RawContactDeltaList extends ArrayList<RawContactDelta> implements P
         dest.writeInt(mSplitRawContacts ? 1 : 0);
     }
 
-    @SuppressWarnings("unchecked")
     public void readFromParcel(Parcel source) {
         final ClassLoader loader = getClass().getClassLoader();
         final int size = source.readInt();
         for (int i = 0; i < size; i++) {
-            this.add(source.<RawContactDelta> readParcelable(loader));
+            this.add(ParcelCompat.readParcelable(source, loader, RawContactDelta.class));
         }
         mJoinWithRawContactIds = source.createLongArray();
         mSplitRawContacts = source.readInt() != 0;

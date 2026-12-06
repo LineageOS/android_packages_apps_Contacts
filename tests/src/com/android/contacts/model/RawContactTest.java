@@ -21,6 +21,7 @@ import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.core.os.ParcelCompat;
 import androidx.test.filters.SmallTest;
 
 import junit.framework.TestCase;
@@ -111,7 +112,8 @@ public class RawContactTest extends TestCase {
             parcel.writeParcelable(parcelable, 0);
             parcel.setDataPosition(0);
 
-            Parcelable out = parcel.readParcelable(parcelable.getClass().getClassLoader());
+            Parcelable out = ParcelCompat.readParcelable(
+                    parcel, parcelable.getClass().getClassLoader(), parcelable.getClass());
             assertEquals(parcelable, out);
         } finally {
             parcel.recycle();

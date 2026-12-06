@@ -32,6 +32,8 @@ import android.provider.ContactsContract.RawContacts;
 import android.text.TextUtils;
 import android.util.Log;
 
+import androidx.core.os.BundleCompat;
+
 import com.android.contacts.ContactSaveService;
 import com.android.contacts.R;
 import com.android.contacts.model.AccountTypeManager;
@@ -163,7 +165,8 @@ public class ContactMultiDeletionInteraction extends Fragment
 
     @Override
     public Loader<Cursor> onCreateLoader(int id, Bundle args) {
-        final TreeSet<Long> contactIds = (TreeSet<Long>) args.getSerializable(ARG_CONTACT_IDS);
+        final TreeSet<Long> contactIds = (TreeSet<Long>) BundleCompat.getSerializable(
+                args, ARG_CONTACT_IDS, TreeSet.class);
         final Object[] parameterObject = contactIds.toArray();
         final String[] parameters = new String[contactIds.size()];
 
@@ -306,7 +309,8 @@ public class ContactMultiDeletionInteraction extends Fragment
         super.onActivityCreated(savedInstanceState);
         if (savedInstanceState != null) {
             mIsLoaderActive = savedInstanceState.getBoolean(KEY_ACTIVE);
-            mContactIds = (TreeSet<Long>) savedInstanceState.getSerializable(KEY_CONTACTS_IDS);
+            mContactIds = (TreeSet<Long>) BundleCompat.getSerializable(
+                    savedInstanceState, KEY_CONTACTS_IDS, TreeSet.class);
         }
     }
 

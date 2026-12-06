@@ -59,6 +59,7 @@ import android.widget.ListPopupWindow;
 import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.os.BundleCompat;
 
 import com.android.contacts.ContactSaveService;
 import com.android.contacts.GroupMetaDataLoader;
@@ -467,7 +468,7 @@ public class ContactEditorFragment extends Fragment
             // Restore mUri before calling super.onCreate so that onInitializeLoaders
             // would already have a uri and an action to work with
             mAction = savedState.getString(KEY_ACTION);
-            mLookupUri = savedState.getParcelable(KEY_URI);
+            mLookupUri = BundleCompat.getParcelable(savedState, KEY_URI, Uri.class);
         }
 
         super.onCreate(savedState);
@@ -482,20 +483,24 @@ public class ContactEditorFragment extends Fragment
             // onSaveInstanceState was called.
             mState = new RawContactDeltaList();
         } else {
-            mViewIdGenerator = savedState.getParcelable(KEY_VIEW_ID_GENERATOR);
+            mViewIdGenerator = BundleCompat.getParcelable(
+                    savedState, KEY_VIEW_ID_GENERATOR, ViewIdGenerator.class);
 
             mAutoAddToDefaultGroup = savedState.getBoolean(KEY_AUTO_ADD_TO_DEFAULT_GROUP);
             mDisableDeleteMenuOption = savedState.getBoolean(KEY_DISABLE_DELETE_MENU_OPTION);
             mNewLocalProfile = savedState.getBoolean(KEY_NEW_LOCAL_PROFILE);
-            mMaterialPalette = savedState.getParcelable(KEY_MATERIAL_PALETTE);
-            mAccountWithDataSet = savedState.getParcelable(KEY_ACCOUNT);
+            mMaterialPalette = BundleCompat.getParcelable(
+                    savedState, KEY_MATERIAL_PALETTE, MaterialColorMapUtils.MaterialPalette.class);
+            mAccountWithDataSet = BundleCompat.getParcelable(
+                    savedState, KEY_ACCOUNT, AccountWithDataSet.class);
             mRawContacts =
-                    ImmutableList.copyOf(
-                            savedState.<RawContact>getParcelableArrayList(KEY_RAW_CONTACTS));
+                    ImmutableList.copyOf(BundleCompat.getParcelableArrayList(
+                            savedState, KEY_RAW_CONTACTS, RawContact.class));
             // NOTE: mGroupMetaData is not saved/restored
 
             // Read state from savedState. No loading involved here
-            mState = savedState.<RawContactDeltaList>getParcelable(KEY_EDIT_STATE);
+            mState = BundleCompat.getParcelable(
+                    savedState, KEY_EDIT_STATE, RawContactDeltaList.class);
             mStatus = savedState.getInt(KEY_STATUS);
 
             mHasNewContact = savedState.getBoolean(KEY_HAS_NEW_CONTACT);
@@ -519,7 +524,8 @@ public class ContactEditorFragment extends Fragment
             mCopyReadOnlyName = savedState.getBoolean(KEY_COPY_READ_ONLY_DISPLAY_NAME, false);
 
             mPhotoRawContactId = savedState.getLong(KEY_PHOTO_RAW_CONTACT_ID);
-            mUpdatedPhotos = savedState.getParcelable(KEY_UPDATED_PHOTOS);
+            mUpdatedPhotos = BundleCompat.getParcelable(
+                    savedState, KEY_UPDATED_PHOTOS, Bundle.class);
         }
     }
 
@@ -560,8 +566,8 @@ public class ContactEditorFragment extends Fragment
                 final Account account =
                         mIntentExtras == null
                                 ? null
-                                : (Account)
-                                        mIntentExtras.getParcelable(Intents.Insert.EXTRA_ACCOUNT);
+                                : BundleCompat.getParcelable(
+                                        mIntentExtras, Intents.Insert.EXTRA_ACCOUNT, Account.class);
                 final String dataSet =
                         mIntentExtras == null
                                 ? null
@@ -569,8 +575,10 @@ public class ContactEditorFragment extends Fragment
                 mAccountWithDataSet =
                         account != null
                                 ? new AccountWithDataSet(account.name, account.type, dataSet)
-                                : mIntentExtras.<AccountWithDataSet>getParcelable(
-                                        ContactEditorActivity.EXTRA_ACCOUNT_WITH_DATA_SET);
+                                : BundleCompat.getParcelable(
+                                        mIntentExtras,
+                                        ContactEditorActivity.EXTRA_ACCOUNT_WITH_DATA_SET,
+                                        AccountWithDataSet.class);
             }
 
             if (Intent.ACTION_EDIT.equals(mAction)) {
@@ -719,7 +727,8 @@ public class ContactEditorFragment extends Fragment
     public void onAccountsLoaded(List<AccountInfo> data) {
         mWritableAccounts = data;
         // The user may need to select a new account to save to
-        if (mAccountWithDataSet == null && mHasNewContact) {
+        if (mAccountWithDataSet == null && mHasNewContact
+                && mStatus != Status.SUB_ACTIVITY) {
             selectAccountAndCreateContact();
         }
 
@@ -1071,17 +1080,20 @@ public class ContactEditorFragment extends Fragment
         // If there is no default account or the accounts have changed such that we need to
         // prompt the user again, then launch the account prompt.
         if (mEditorUtils.shouldShowAccountChangedNotification(accounts)) {
-            Intent intent = new Intent(Settings.ACTION_SET_DEFAULT_ACCOUNT);
+            final Intent intent = new Intent(Settings.ACTION_SET_DEFAULT_ACCOUNT);
             // Prevent a second instance from being started on rotates
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            mStatus = Status.SUB_ACTIVITY;
-            startActivityForResult(intent, REQUEST_CODE_ACCOUNTS_CHANGED);
-        } else {
-            // Otherwise, there should be a default account. Then either create a local contact
-            // (if default account is null) or create a contact with the specified account.
-            AccountWithDataSet defaultAccount = mEditorUtils.getOnlyOrDefaultAccount(accounts);
-            createContact(defaultAccount);
+            if (intent.resolveActivity(mContext.getPackageManager()) != null) {
+                mStatus = Status.SUB_ACTIVITY;
+                startActivityForResult(intent, REQUEST_CODE_ACCOUNTS_CHANGED);
+                return;
+            }
         }
+
+        // Otherwise, there should be a default account. Then either create a local contact
+        // (if default account is null) or create a contact with the specified account.
+        final AccountWithDataSet defaultAccount = mEditorUtils.getOnlyOrDefaultAccount(accounts);
+        createContact(defaultAccount);
     }
 
     /**

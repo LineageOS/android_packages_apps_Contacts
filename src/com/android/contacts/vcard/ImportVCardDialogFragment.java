@@ -23,6 +23,8 @@ import android.content.DialogInterface;
 import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.core.os.BundleCompat;
+
 import com.android.contacts.R;
 
 /** Asks for confirmation before importing contacts from a vcard. */
@@ -63,7 +65,8 @@ public class ImportVCardDialogFragment extends DialogFragment {
 
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        final Uri sourceUri = getArguments().getParcelable(ARG_SOURCE_URI);
+        final Uri sourceUri = BundleCompat.getParcelable(
+                getArguments(), ARG_SOURCE_URI, Uri.class);
         final String sourceDisplayName = getArguments().getString(ARG_SOURCE_DISPLAY_NAME);
 
         return new AlertDialog.Builder(getActivity())

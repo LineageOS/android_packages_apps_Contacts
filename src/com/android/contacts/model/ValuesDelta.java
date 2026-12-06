@@ -21,6 +21,7 @@ import android.content.ContentValues;
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.core.os.ParcelCompat;
 import android.provider.BaseColumns;
 import android.provider.ContactsContract;
 
@@ -466,9 +467,8 @@ public class ValuesDelta implements Parcelable {
     }
 
     public void readFromParcel(Parcel source) {
-        final ClassLoader loader = getClass().getClassLoader();
-        mBefore = source.<ContentValues> readParcelable(loader);
-        mAfter = source.<ContentValues> readParcelable(loader);
+        mBefore = ParcelCompat.readParcelable(source, null, ContentValues.class);
+        mAfter = ParcelCompat.readParcelable(source, null, ContentValues.class);
         mIdColumn = source.readString();
     }
 

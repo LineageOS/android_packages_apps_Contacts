@@ -20,8 +20,8 @@
           android:versionName="1.7.34">
 
     <uses-sdk
-        android:minSdkVersion="36"
-        android:targetSdkVersion="36"/>
+        android:minSdkVersion="37"
+        android:targetSdkVersion="37"/>
 
     <original-package android:name="com.android.contacts"/>
 

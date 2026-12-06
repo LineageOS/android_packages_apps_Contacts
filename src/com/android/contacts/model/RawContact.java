@@ -22,6 +22,7 @@ import android.content.Entity;
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.core.os.ParcelCompat;
 import android.provider.ContactsContract.Contacts;
 import android.provider.ContactsContract.Data;
 import android.provider.ContactsContract.RawContacts;
@@ -75,8 +76,8 @@ final public class RawContact implements Parcelable {
         }
 
         public NamedDataItem(Parcel parcel) {
-            this.mUri = parcel.readParcelable(Uri.class.getClassLoader());
-            this.mContentValues = parcel.readParcelable(ContentValues.class.getClassLoader());
+            this.mUri = ParcelCompat.readParcelable(parcel, null, Uri.class);
+            this.mContentValues = ParcelCompat.readParcelable(parcel, null, ContentValues.class);
         }
 
         @Override
@@ -149,7 +150,7 @@ final public class RawContact implements Parcelable {
      * @param parcel The parcel to de-serialize from.
      */
     private RawContact(Parcel parcel) {
-        mValues = parcel.readParcelable(ContentValues.class.getClassLoader());
+        mValues = ParcelCompat.readParcelable(parcel, null, ContentValues.class);
         mDataItems = Lists.newArrayList();
         parcel.readTypedList(mDataItems, NamedDataItem.CREATOR);
     }

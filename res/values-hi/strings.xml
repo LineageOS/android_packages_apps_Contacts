@@ -47,9 +47,9 @@
     <string name="menu_new_group_action_bar" msgid="1670312283925872483">"लेबल बनाएं"</string>
     <string name="splitConfirmation" msgid="4750158900636307469">"एकाधिक खातों में इन संपर्कों को अनलिंक करें?"</string>
     <string name="splitConfirmation_positive_button" msgid="3109235536045409854">"अनलिंक करें"</string>
-    <string name="splitConfirmationWithPendingChanges" msgid="8617395780141069527">"क्या आप पहले से किए गए बदलावों को सहेजना और इस संपर्क को एकाधिक संपर्कों में अनलिंक करना चाहते हैं?"</string>
+    <string name="splitConfirmationWithPendingChanges" msgid="8617395780141069527">"क्या बदलावों को सेव और इस संपर्क को अन्य संपर्कों से अनलिंक करना है?"</string>
     <string name="splitConfirmationWithPendingChanges_positive_button" msgid="131293000921403021">"सेव करें और अनलिंक करें"</string>
-    <string name="joinConfirmation" msgid="1245184431169363397">"क्या आप पहले से किए गए बदलावों को सहेजना और चुने हुए संपर्कों से लिंक करना चाहते हैं?"</string>
+    <string name="joinConfirmation" msgid="1245184431169363397">"क्या बदलावों को सेव और इस संपर्क को चुने गए संपर्क से लिंक करना है?"</string>
     <string name="joinConfirmation_positive_button" msgid="8300713422725610480">"सेव करें और लिंक करें"</string>
     <string name="contacts_linking_progress_bar" msgid="7922930766022513619">"लिंक किए जा रहे हैं"</string>
     <string name="contacts_unlinking_progress_bar" msgid="5696679068872394167">"अनलिंक कर रहे हैं"</string>
@@ -364,7 +364,7 @@
     <string name="dialog_sync_add" msgid="8012361965908515959">"समन्वयन समूह जोड़ें"</string>
     <string name="display_more_groups" msgid="8398232980355188133">"ज़्यादा समूह…"</string>
     <string name="display_warn_remove_ungrouped" msgid="522866344738506017">"\"<xliff:g id="GROUP">%s</xliff:g>\" को समन्‍वयन से निकालने से समन्‍वयन से सभी असमूहीकृत संपर्क भी  निकल जाएंगे."</string>
-    <string name="savingDisplayGroups" msgid="6779839417901711381">"प्रदर्शन विकल्प सहेज रहा है…"</string>
+    <string name="savingDisplayGroups" msgid="6779839417901711381">"डिसप्ले के विकल्प सेव किए जा रहे हैं..."</string>
     <string name="listCustomView" msgid="5782275477737032610">"कस्टमाइज़ किया गया दृश्य"</string>
     <string name="dialog_new_contact_account" msgid="5652018124788855057">"आयातित संपर्कों को इसमें सेव करें:"</string>
     <string name="import_from_sim" msgid="7825280799813847991">"SIM कार्ड"</string>

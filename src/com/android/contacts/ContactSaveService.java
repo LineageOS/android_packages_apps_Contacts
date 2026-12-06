@@ -48,11 +48,14 @@ import android.provider.ContactsContract.Groups;
 import android.provider.ContactsContract.Profile;
 import android.provider.ContactsContract.RawContacts;
 import android.provider.ContactsContract.RawContactsEntity;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.support.v4.os.ResultReceiver;
 import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
+
+import androidx.core.content.IntentCompat;
+import androidx.core.os.BundleCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.android.contacts.activities.ContactEditorActivity;
 import com.android.contacts.compat.CompatUtils;
@@ -397,8 +400,10 @@ public class ContactSaveService extends IntentService {
         String accountName = intent.getStringExtra(EXTRA_ACCOUNT_NAME);
         String accountType = intent.getStringExtra(EXTRA_ACCOUNT_TYPE);
         String dataSet = intent.getStringExtra(EXTRA_DATA_SET);
-        List<ContentValues> valueList = intent.getParcelableArrayListExtra(EXTRA_CONTENT_VALUES);
-        Intent callbackIntent = intent.getParcelableExtra(EXTRA_CALLBACK_INTENT);
+        List<ContentValues> valueList = IntentCompat.getParcelableArrayListExtra(
+                intent, EXTRA_CONTENT_VALUES, ContentValues.class);
+        Intent callbackIntent = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CALLBACK_INTENT, Intent.class);
 
         ArrayList<ContentProviderOperation> operations = new ArrayList<ContentProviderOperation>();
         operations.add(ContentProviderOperation.newInsert(RawContacts.CONTENT_URI)
@@ -491,9 +496,11 @@ public class ContactSaveService extends IntentService {
     }
 
     private void saveContact(Intent intent) {
-        RawContactDeltaList state = intent.getParcelableExtra(EXTRA_CONTACT_STATE);
+        RawContactDeltaList state = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CONTACT_STATE, RawContactDeltaList.class);
         boolean isProfile = intent.getBooleanExtra(EXTRA_SAVE_IS_PROFILE, false);
-        Bundle updatedPhotos = intent.getParcelableExtra(EXTRA_UPDATED_PHOTOS);
+        Bundle updatedPhotos = IntentCompat.getParcelableExtra(
+                intent, EXTRA_UPDATED_PHOTOS, Bundle.class);
 
         if (state == null) {
             Log.e(TAG, "Invalid arguments for saveContact request");
@@ -646,7 +653,7 @@ public class ContactSaveService extends IntentService {
         // the ContactProvider already knows about newly-created contacts.
         if (updatedPhotos != null) {
             for (String key : updatedPhotos.keySet()) {
-                Uri photoUri = updatedPhotos.getParcelable(key);
+                Uri photoUri = BundleCompat.getParcelable(updatedPhotos, key, Uri.class);
                 long rawContactId = Long.parseLong(key);
 
                 // If the raw-contact ID is negative, we are saving a new raw-contact;
@@ -662,7 +669,8 @@ public class ContactSaveService extends IntentService {
             }
         }
 
-        Intent callbackIntent = intent.getParcelableExtra(EXTRA_CALLBACK_INTENT);
+        Intent callbackIntent = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CALLBACK_INTENT, Intent.class);
         if (callbackIntent != null) {
             if (succeeded) {
                 // Mark the intent to indicate that the save was successful (even if the lookup URI
@@ -807,7 +815,8 @@ public class ContactSaveService extends IntentService {
         values.put(Data.MIMETYPE, GroupMembership.CONTENT_ITEM_TYPE);
         values.put(GroupMembership.GROUP_ROW_ID, ContentUris.parseId(groupUri));
 
-        Intent callbackIntent = intent.getParcelableExtra(EXTRA_CALLBACK_INTENT);
+        Intent callbackIntent = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CALLBACK_INTENT, Intent.class);
         callbackIntent.setData(groupUri);
         // TODO: This can be taken out when the above TODO is addressed
         callbackIntent.putExtra(ContactsContract.Intents.Insert.DATA, Lists.newArrayList(values));
@@ -846,7 +855,8 @@ public class ContactSaveService extends IntentService {
         final Uri groupUri = ContentUris.withAppendedId(Groups.CONTENT_URI, groupId);
         getContentResolver().update(groupUri, values, null, null);
 
-        Intent callbackIntent = intent.getParcelableExtra(EXTRA_CALLBACK_INTENT);
+        Intent callbackIntent = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CALLBACK_INTENT, Intent.class);
         callbackIntent.setData(groupUri);
         deliverCallback(callbackIntent);
     }
@@ -954,7 +964,8 @@ public class ContactSaveService extends IntentService {
         addMembersToGroup(resolver, rawContactsToAdd, groupId);
         removeMembersFromGroup(resolver, rawContactsToRemove, groupId);
 
-        Intent callbackIntent = intent.getParcelableExtra(EXTRA_CALLBACK_INTENT);
+        Intent callbackIntent = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CALLBACK_INTENT, Intent.class);
         callbackIntent.setData(groupUri);
         deliverCallback(callbackIntent);
     }
@@ -1042,7 +1053,8 @@ public class ContactSaveService extends IntentService {
     }
 
     private void setStarred(Intent intent) {
-        Uri contactUri = intent.getParcelableExtra(EXTRA_CONTACT_URI);
+        Uri contactUri = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CONTACT_URI, Uri.class);
         boolean value = intent.getBooleanExtra(EXTRA_STARRED_FLAG, false);
         if (contactUri == null) {
             Log.e(TAG, "Invalid arguments for setStarred request");
@@ -1087,7 +1099,8 @@ public class ContactSaveService extends IntentService {
     }
 
     private void setSendToVoicemail(Intent intent) {
-        Uri contactUri = intent.getParcelableExtra(EXTRA_CONTACT_URI);
+        Uri contactUri = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CONTACT_URI, Uri.class);
         boolean value = intent.getBooleanExtra(EXTRA_SEND_TO_VOICEMAIL_FLAG, false);
         if (contactUri == null) {
             Log.e(TAG, "Invalid arguments for setRedirectToVoicemail");
@@ -1113,7 +1126,8 @@ public class ContactSaveService extends IntentService {
     }
 
     private void setRingtone(Intent intent) {
-        Uri contactUri = intent.getParcelableExtra(EXTRA_CONTACT_URI);
+        Uri contactUri = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CONTACT_URI, Uri.class);
         String value = intent.getStringExtra(EXTRA_CUSTOM_RINGTONE);
         if (contactUri == null) {
             Log.e(TAG, "Invalid arguments for setRingtone");
@@ -1195,7 +1209,8 @@ public class ContactSaveService extends IntentService {
     }
 
     private void deleteContact(Intent intent) {
-        Uri contactUri = intent.getParcelableExtra(EXTRA_CONTACT_URI);
+        Uri contactUri = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CONTACT_URI, Uri.class);
         if (contactUri == null) {
             Log.e(TAG, "Invalid arguments for deleteContact request");
             return;
@@ -1272,9 +1287,10 @@ public class ContactSaveService extends IntentService {
     }
 
     private void splitContact(Intent intent) {
-        final long rawContactIds[][] = (long[][]) intent
-                .getSerializableExtra(EXTRA_RAW_CONTACT_IDS);
-        final ResultReceiver receiver = intent.getParcelableExtra(EXTRA_RESULT_RECEIVER);
+        final long rawContactIds[][] = IntentCompat.getSerializableExtra(
+                intent, EXTRA_RAW_CONTACT_IDS, long[][].class);
+        final ResultReceiver receiver = IntentCompat.getParcelableExtra(
+                intent, EXTRA_RESULT_RECEIVER, ResultReceiver.class);
         final boolean hardSplit = intent.getBooleanExtra(EXTRA_HARD_SPLIT, false);
         if (rawContactIds == null) {
             Log.e(TAG, "Invalid argument for splitContact request");
@@ -1415,7 +1431,8 @@ public class ContactSaveService extends IntentService {
     private void joinSeveralContacts(Intent intent) {
         final long[] contactIds = intent.getLongArrayExtra(EXTRA_CONTACT_IDS);
 
-        final ResultReceiver receiver = intent.getParcelableExtra(EXTRA_RESULT_RECEIVER);
+        final ResultReceiver receiver = IntentCompat.getParcelableExtra(
+                intent, EXTRA_RESULT_RECEIVER, ResultReceiver.class);
 
         // Load raw contact IDs for all contacts involved.
         final long rawContactIds[] = getRawContactIdsForAggregation(contactIds);
@@ -1602,7 +1619,8 @@ public class ContactSaveService extends IntentService {
         final boolean success = applyOperations(resolver, operations);
 
         final String name = queryNameOfLinkedContacts(new long[] {contactId1, contactId2});
-        Intent callbackIntent = intent.getParcelableExtra(EXTRA_CALLBACK_INTENT);
+        Intent callbackIntent = IntentCompat.getParcelableExtra(
+                intent, EXTRA_CALLBACK_INTENT, Intent.class);
         if (success && name != null) {
             if (TextUtils.isEmpty(name)) {
                 showToast(R.string.contactsJoinedMessage);
@@ -1891,7 +1909,8 @@ public class ContactSaveService extends IntentService {
         }
 
         public Uri undoDeletion(Bundle deletedGroupData) {
-            final ContentValues groupData = deletedGroupData.getParcelable(KEY_GROUP_DATA);
+            final ContentValues groupData = BundleCompat.getParcelable(
+                    deletedGroupData, KEY_GROUP_DATA, ContentValues.class);
             if (groupData == null) {
                 return null;
             }

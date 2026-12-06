@@ -21,6 +21,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.core.os.ParcelCompat;
 import android.provider.ContactsContract;
 import android.text.TextUtils;
 
@@ -86,7 +87,7 @@ public final class GroupMetaData implements Parcelable {
     }
 
     private GroupMetaData(Parcel source) {
-        uri = source.readParcelable(Uri.class.getClassLoader());
+        uri = ParcelCompat.readParcelable(source, null, Uri.class);
         accountName = source.readString();
         accountType = source.readString();
         dataSet = source.readString();

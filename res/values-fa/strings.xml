@@ -51,12 +51,12 @@
     <string name="splitConfirmationWithPendingChanges_positive_button" msgid="131293000921403021">"ذخیره و لغو پیوند"</string>
     <string name="joinConfirmation" msgid="1245184431169363397">"می‌خواهید تغییراتی را که قبلاً ایجاد کرده‌اید، ذخیره کنید و با مخاطب انتخاب‌شده پیوند دهید؟"</string>
     <string name="joinConfirmation_positive_button" msgid="8300713422725610480">"ذخیره و پیوند کردن"</string>
-    <string name="contacts_linking_progress_bar" msgid="7922930766022513619">"درحال پیوند دادن"</string>
+    <string name="contacts_linking_progress_bar" msgid="7922930766022513619">"درحال پیوند کردن"</string>
     <string name="contacts_unlinking_progress_bar" msgid="5696679068872394167">"درحال لغو پیوند"</string>
     <string name="menu_joinAggregate" msgid="3116395302755287038">"پیوند"</string>
     <string name="menu_linkedContacts" msgid="6363718333551613063">"مشاهده مخاطبین پیوندداده‌شده"</string>
-    <string name="menu_save" msgid="7204524700499687371">"ذخیر"</string>
-    <string name="titleJoinContactDataWith" msgid="7342386037654890242">"پیوند دادن مخاطبین"</string>
+    <string name="menu_save" msgid="7204524700499687371">"ذخیره"</string>
+    <string name="titleJoinContactDataWith" msgid="7342386037654890242">"پیوند کردن «مخاطبین»"</string>
     <string name="blurbJoinContactDataWith" msgid="132105056919797709">"مخاطبی را که می‌خواهید با <xliff:g id="NAME">%s</xliff:g> پیوند دهید، انتخاب کنید:"</string>
     <string name="separatorJoinAggregateSuggestions" msgid="8347769365870796983">"مخاطبین پیشنهادی"</string>
     <string name="separatorJoinAggregateAll" msgid="5378346138684490784">"همه مخاطبین"</string>
@@ -163,7 +163,7 @@
     <string name="contacts_unavailable_import_contacts" msgid="4914180876114104054">"وارد کردن"</string>
     <string name="create_group_item_label" msgid="921929508079162463">"ایجاد مورد جدید..."</string>
     <string name="delete_group_dialog_message" msgid="754082019928025404">"برچسب «<xliff:g id="GROUP_LABEL">%1$s</xliff:g>» حذف شود؟ (مخاطبین حذف نخواهند شد.)"</string>
-    <string name="toast_join_with_empty_contact" msgid="3886468280665325350">"قبل از پیوند دادن با مخاطب دیگر، نام مخاطب را تایپ کنید."</string>
+    <string name="toast_join_with_empty_contact" msgid="3886468280665325350">"قبل‌از پیوند کردن با مخاطب دیگر، نام مخاطب را تایپ کنید."</string>
     <string name="copy_text" msgid="6835250673373028909">"کپی در بریده‌دان"</string>
     <string name="set_default" msgid="3704074175618702225">"تنظیم پیش‌فرض"</string>
     <string name="clear_default" msgid="2055883863621491533">"پاک کردن پیش فرض‌ها"</string>
@@ -194,7 +194,7 @@
     <string name="expanding_entry_card_view_see_less" msgid="6399603072579278030">"کمتر دیدن"</string>
     <string name="about_card_title" msgid="6635849009952435700">"درباره"</string>
     <string name="toast_making_personal_copy" msgid="9053129410039312386">"ایجاد یک کپی شخصی..."</string>
-    <string name="date_time_set" msgid="8526160894146496334">"تنظیم"</string>
+    <string name="date_time_set" msgid="8526160894146496334">"تعیین کردن"</string>
     <string name="header_im_entry" msgid="3581797653862294826">"پیام فوری"</string>
     <string name="header_organization_entry" msgid="7428066442988227441">"سازمان"</string>
     <string name="header_nickname_entry" msgid="1110276804512795150">"نام مستعار"</string>
@@ -213,7 +213,7 @@
     <string name="editor_failed_to_load" msgid="2328074829787373644">"ویرایشگر باز نشد."</string>
     <string name="editor_account_selector_title" msgid="3190515989740696043">"ذخیره در"</string>
     <string name="editor_account_selector_read_only_title" msgid="4870485850053962114">"اطلاعات تماس از <xliff:g id="ACCOUNT">%s</xliff:g> قابل ویرایش نیست"</string>
-    <string name="quickcontact_suggestion_link_button" msgid="3485212664301802371">"پیوند دادن مخاطبین"</string>
+    <string name="quickcontact_suggestion_link_button" msgid="3485212664301802371">"پیوند کردن «مخاطبین»"</string>
     <string name="quickcontact_suggestion_cancel_button" msgid="8851156850681440055">"لغو"</string>
     <string name="suggestion_card_this_contact_title" msgid="8851257599121989253">"این مخاطب"</string>
     <string name="suggestion_card_duplicates_title" msgid="2623890874933696454">"مخاطبین تکراری ممکن"</string>
@@ -416,7 +416,7 @@
     <string name="export_to_vcf_file" msgid="3096479544575798192">"‏صادر کردن به فایل ‎.vcf"</string>
     <string name="display_options_sort_list_by" msgid="4333658089057400431">"به‌ترتیب"</string>
     <string name="display_options_phonetic_name_fields" msgid="1857564544755287298">"تلفظ نام"</string>
-    <string name="editor_options_always_show_phonetic_names" msgid="3612488836474257715">"همیشه نشان داده شود"</string>
+    <string name="editor_options_always_show_phonetic_names" msgid="3612488836474257715">"همیشه نشان دادن"</string>
     <string name="editor_options_hide_phonetic_names_if_empty" msgid="2693314301550366143">"اگر خالی است پنهان شود"</string>
     <string name="display_options_sort_by_given_name" msgid="893781924536349248">"نام"</string>
     <string name="display_options_sort_by_family_name" msgid="1282763552330910876">"نام خانوادگی"</string>

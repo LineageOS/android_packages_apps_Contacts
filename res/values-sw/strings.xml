@@ -378,7 +378,7 @@
     <string name="cancel_export_confirmation_message" msgid="370693160959236239">"Ghairi kuhamishwa kwa <xliff:g id="FILENAME">%s</xliff:g>?"</string>
     <string name="cancel_vcard_import_or_export_failed" msgid="3041814872516288484">"Haikuweza kughairi kuingiza/kuhamisha vCard"</string>
     <string name="fail_reason_unknown" msgid="3721044979355043778">"Hitilafu isiyojulikana."</string>
-    <string name="fail_reason_could_not_open_file" msgid="6015509564074145162">"Haikuweza kufungua \"{<xliff:g id="FILE_NAME">%1$s</xliff:g>\": <xliff:g id="EXACT_REASON">%2$s</xliff:g>."</string>
+    <string name="fail_reason_could_not_open_file" msgid="6015509564074145162">"Imeshindwa kufungua \"<xliff:g id="FILE_NAME">%1$s</xliff:g>\": <xliff:g id="EXACT_REASON">%2$s</xliff:g>."</string>
     <string name="fail_reason_could_not_initialize_exporter" msgid="4145819808407973981">"Haikuweza kuanzisha kihamishaji: \"<xliff:g id="EXACT_REASON">%s</xliff:g>\"."</string>
     <string name="fail_reason_no_exportable_contact" msgid="487925011719622851">"Hakuna anwani inayoweza kuhamishwa."</string>
     <string name="missing_required_permission" msgid="1308037728470791436">"Umeondoa idhini inayohitajika."</string>

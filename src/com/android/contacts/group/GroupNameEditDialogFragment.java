@@ -38,6 +38,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.os.BundleCompat;
 
 import com.android.contacts.ContactSaveService;
 import com.android.contacts.R;
@@ -134,7 +135,8 @@ public final class GroupNameEditDialogFragment extends DialogFragment implements
 
         mGroupId = args.getLong(ARG_GROUP_ID, NO_GROUP_ID);
         mIsInsert = args.getBoolean(ARG_IS_INSERT, true);
-        mAccount = getArguments().getParcelable(ARG_ACCOUNT);
+        mAccount = BundleCompat.getParcelable(
+                getArguments(), ARG_ACCOUNT, AccountWithDataSet.class);
 
         // There is only one loader so the id arg doesn't matter.
         getLoaderManager().initLoader(0, null, this);

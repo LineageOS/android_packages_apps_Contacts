@@ -36,6 +36,7 @@ import android.provider.ContactsContract.Contacts.Entity;
 import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
+import androidx.core.os.BundleCompat;
 
 import com.android.contacts.ContactSaveService;
 import com.android.contacts.R;
@@ -224,7 +225,7 @@ public class ContactDeletionInteraction extends Fragment
 
     @Override
     public Loader<Cursor> onCreateLoader(int id, Bundle args) {
-        Uri contactUri = args.getParcelable(ARG_CONTACT_URI);
+        Uri contactUri = BundleCompat.getParcelable(args, ARG_CONTACT_URI, Uri.class);
         return new CursorLoader(mContext,
                 Uri.withAppendedPath(contactUri, Entity.CONTENT_DIRECTORY), ENTITY_PROJECTION,
                 null, null, null);
@@ -343,7 +344,8 @@ public class ContactDeletionInteraction extends Fragment
         super.onActivityCreated(savedInstanceState);
         if (savedInstanceState != null) {
             mActive = savedInstanceState.getBoolean(KEY_ACTIVE);
-            mContactUri = savedInstanceState.getParcelable(KEY_CONTACT_URI);
+            mContactUri = BundleCompat.getParcelable(
+                    savedInstanceState, KEY_CONTACT_URI, Uri.class);
             mFinishActivityWhenDone = savedInstanceState.getBoolean(KEY_FINISH_WHEN_DONE);
         }
     }

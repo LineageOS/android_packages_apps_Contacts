@@ -281,10 +281,7 @@ public class AggregationSuggestionEngine extends HandlerThread {
                 Data.MIMETYPE,
                 Data.DATA1,
                 Data.IS_SUPER_PRIMARY,
-                RawContacts.ACCOUNT_TYPE,
-                RawContacts.ACCOUNT_NAME,
-                RawContacts.DATA_SET,
-                Contacts.Photo._ID
+                Photo._ID
         };
 
         public static final int CONTACT_ID = 0;
@@ -293,10 +290,7 @@ public class AggregationSuggestionEngine extends HandlerThread {
         public static final int MIMETYPE = 3;
         public static final int DATA1 = 4;
         public static final int IS_SUPERPRIMARY = 5;
-        public static final int ACCOUNT_TYPE = 6;
-        public static final int ACCOUNT_NAME = 7;
-        public static final int DATA_SET = 8;
-        public static final int PHOTO_ID = 9;
+        public static final int PHOTO_ID = 6;
     }
 
     private void loadAggregationSuggestions(Uri uri) {
@@ -326,14 +320,36 @@ public class AggregationSuggestionEngine extends HandlerThread {
             }
             sb.append(')');
 
+            final List<String> selectionArgs = Lists.newArrayList();
+            if (mAccountFilter != null) {
+                appendAccountSelection(sb, selectionArgs, RawContacts.ACCOUNT_NAME,
+                        mAccountFilter.name);
+                appendAccountSelection(sb, selectionArgs, RawContacts.ACCOUNT_TYPE,
+                        mAccountFilter.type);
+                appendAccountSelection(sb, selectionArgs, RawContacts.DATA_SET,
+                        mAccountFilter.dataSet);
+            }
+
+            // Query Data.CONTENT_URI for suggestions, filtering by account in the selection.
             Cursor dataCursor = contentResolver.query(Data.CONTENT_URI,
-                    DataQuery.COLUMNS, sb.toString(), null, Data.CONTACT_ID);
+                    DataQuery.COLUMNS, sb.toString(),
+                    selectionArgs.isEmpty() ? null : selectionArgs.toArray(new String[0]),
+                    Data.CONTACT_ID);
+
             if (dataCursor != null) {
                 mMainHandler.sendMessage(
                         mMainHandler.obtainMessage(MESSAGE_DATA_CURSOR, dataCursor));
             }
         } finally {
             cursor.close();
+        }
+    }
+
+    private void appendAccountSelection(StringBuilder sb, List<String> args,
+            String col, String val) {
+        sb.append(" AND ").append(col).append(val == null ? " IS NULL" : "=?");
+        if (val != null) {
+            args.add(val);
         }
     }
 
@@ -389,14 +405,7 @@ public class AggregationSuggestionEngine extends HandlerThread {
                     suggestion.rawContactId = rawContactId;
                     suggestion.contactId = mDataCursor.getLong(DataQuery.CONTACT_ID);
                     suggestion.contactLookupKey = mDataCursor.getString(DataQuery.LOOKUP_KEY);
-                    final String accountName = mDataCursor.getString(DataQuery.ACCOUNT_NAME);
-                    final String accountType = mDataCursor.getString(DataQuery.ACCOUNT_TYPE);
-                    final String dataSet = mDataCursor.getString(DataQuery.DATA_SET);
-                    final AccountWithDataSet account = new AccountWithDataSet(
-                            accountName, accountType, dataSet);
-                    if (mAccountFilter.equals(account)) {
-                        list.add(suggestion);
-                    }
+                    list.add(suggestion);
                     currentRawContactId = rawContactId;
                 }
 

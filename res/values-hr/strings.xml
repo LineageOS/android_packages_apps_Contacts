@@ -18,7 +18,7 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="applicationLabel" msgid="8908212014470937609">"Kontakti"</string>
     <string name="contactsList" msgid="4456188358262700898">"Kontakti"</string>
-    <string name="shortcut_add_contact" msgid="7949342235528657981">"Dodavanje kontakta"</string>
+    <string name="shortcut_add_contact" msgid="7949342235528657981">"Dodajte kontakt"</string>
     <string name="shortcutContact" msgid="8009736387364461511">"Kontakt"</string>
     <string name="shortcutDialContact" msgid="155367248069127153">"Izravan poziv"</string>
     <string name="shortcutMessageContact" msgid="9123517151981679277">"Izravna poruka"</string>

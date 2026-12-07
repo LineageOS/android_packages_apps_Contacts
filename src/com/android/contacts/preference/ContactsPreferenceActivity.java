@@ -48,8 +48,6 @@ import com.android.contacts.util.AccountSelectionUtil;
 /** Contacts settings. */
 public final class ContactsPreferenceActivity extends PreferenceActivity
         implements ProfileListener, SelectAccountDialogFragment.Listener {
-
-    private static final String TAG_ABOUT = "about_contacts";
     private static final String TAG_DISPLAY_OPTIONS = "display_options";
 
     private String mNewLocalProfileExtra;
@@ -89,17 +87,8 @@ public final class ContactsPreferenceActivity extends PreferenceActivity
                     .beginTransaction()
                     .replace(android.R.id.content, fragment, TAG_DISPLAY_OPTIONS)
                     .commit();
-            setActivityTitle(R.string.activity_title_settings);
-        } else {
-            final AboutPreferenceFragment aboutFragment =
-                    (AboutPreferenceFragment) getFragmentManager().findFragmentByTag(TAG_ABOUT);
-
-            if (aboutFragment != null) {
-                setActivityTitle(R.string.setting_about);
-            } else {
-                setActivityTitle(R.string.activity_title_settings);
-            }
         }
+        setActivityTitle(R.string.activity_title_settings);
     }
 
     @Override
@@ -165,15 +154,6 @@ public final class ContactsPreferenceActivity extends PreferenceActivity
     @Override
     public void invalidateOptionsMenu() {
         mCompatDelegate.invalidateOptionsMenu();
-    }
-
-    protected void showAboutFragment() {
-        getFragmentManager()
-                .beginTransaction()
-                .replace(android.R.id.content, AboutPreferenceFragment.newInstance(), TAG_ABOUT)
-                .addToBackStack(null)
-                .commit();
-        setActivityTitle(R.string.setting_about);
     }
 
     @Override

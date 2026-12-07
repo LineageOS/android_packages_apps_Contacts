@@ -1314,9 +1314,6 @@
     <!-- Displayed below my info for user to set up the user's personal profile entry [CHAR LIMIT=64] -->
     <string name="set_up_profile">Set up your profile</string>
 
-    <!-- Label of the "About" setting -->
-    <string name="setting_about">About Contacts</string>
-
     <!-- Action that shares favorite contacts [CHAR LIMIT=40]-->
     <string name="share_favorite_contacts">Share favorite contacts</string>
 
@@ -1410,24 +1407,6 @@
     <!-- String used to build a phone number bype and phone number string.
          Example: Mobile • 650-555-1212  -->
     <string name="call_subject_type_and_number"><xliff:g id="type" example="Mobile">%1$s</xliff:g> • <xliff:g id="number" example="(650) 555-1212">%2$s</xliff:g></string>
-
-    <!-- Build version title in About preference. [CHAR LIMIT=40]-->
-    <string name="about_build_version">Build version</string>
-
-    <!-- Open source licenses title in About preference. [CHAR LIMIT=60] -->
-    <string name="about_open_source_licenses">Open source licenses</string>
-
-    <!-- Open source licenses summary in About preference. [CHAR LIMIT=NONE] -->
-    <string name="about_open_source_licenses_summary">License details for open source software</string>
-
-    <!-- Privacy policy title in About preference. [CHAR LIMIT=40]-->
-    <string name="about_privacy_policy">Privacy policy</string>
-
-    <!-- Terms of service title in about preference. [CHAR LIMIT=60]-->
-    <string name="about_terms_of_service">Terms of service</string>
-
-    <!-- Title for the activity that displays licenses for open source libraries. [CHAR LIMIT=100]-->
-    <string name="activity_title_licenses">Open source licenses</string>
 
     <!-- Toast message showing when failed to open the url. [CHAR LIMIT=100]-->
     <string name="url_open_error_toast">Failed to open the url.</string>

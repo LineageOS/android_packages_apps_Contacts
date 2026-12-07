@@ -84,7 +84,6 @@ public class DisplayOptionsPreferenceFragment extends PreferenceFragment
     private static final String ARG_CONTACTS_AVAILABLE = "are_contacts_available";
     private static final String ARG_NEW_LOCAL_PROFILE = "new_local_profile";
 
-    private static final String KEY_ABOUT = "about";
     private static final String KEY_ACCOUNTS = "accounts";
     private static final String KEY_DEFAULT_ACCOUNT = "defaultAccount";
     private static final String KEY_BLOCKED_NUMBERS = "blockedNumbers";
@@ -245,11 +244,6 @@ public class DisplayOptionsPreferenceFragment extends PreferenceFragment
             blockedNumbersPreference.setOnPreferenceClickListener(this);
         }
 
-        final Preference aboutPreference = findPreference(KEY_ABOUT);
-        if (aboutPreference != null) {
-            aboutPreference.setOnPreferenceClickListener(this);
-        }
-
         final Preference customFilterPreference = findPreference(KEY_CUSTOM_CONTACTS_FILTER);
         if (customFilterPreference != null) {
             customFilterPreference.setOnPreferenceClickListener(this);
@@ -364,10 +358,7 @@ public class DisplayOptionsPreferenceFragment extends PreferenceFragment
     public boolean onPreferenceClick(Preference p) {
         final String prefKey = p.getKey();
 
-        if (KEY_ABOUT.equals(prefKey)) {
-            ((ContactsPreferenceActivity) getActivity()).showAboutFragment();
-            return true;
-        } else if (KEY_IMPORT.equals(prefKey)) {
+       if (KEY_IMPORT.equals(prefKey)) {
             ImportDialogFragment.show(getFragmentManager());
             return true;
         } else if (KEY_EXPORT.equals(prefKey)) {

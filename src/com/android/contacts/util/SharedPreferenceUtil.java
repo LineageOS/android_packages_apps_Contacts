@@ -37,15 +37,6 @@ public class SharedPreferenceUtil {
     public static final String PREFERENCE_KEY_GLOBAL_SYNC_OFF_DISMISSES =
             "num-of-dismisses-auto-sync-off";
 
-    public static final String PREFERENCE_KEY_HAMBURGER_PROMO_DISPLAYED =
-            "hamburgerPromoDisplayed";
-
-    public static final String PREFERENCE_KEY_HAMBURGER_MENU_CLICKED =
-            "hamburgerMenuClicked";
-
-    public static final String PREFERENCE_KEY_HAMBURGER_PROMO_TRIGGER_ACTION_HAPPENED =
-            "hamburgerPromoTriggerActionHappened";
-
     private static final String PREFERENCE_KEY_IMPORTED_SIM_CARDS =
             "importedSimCards";
 
@@ -60,57 +51,6 @@ public class SharedPreferenceUtil {
 
     public static final String PREFERENCE_WELCOME_CARD_DISMISSED =
             "welcome-reminder-card-dismissed";
-
-    public static boolean getHamburgerPromoDisplayedBefore(Context context) {
-        return getSharedPreferences(context)
-                .getBoolean(PREFERENCE_KEY_HAMBURGER_PROMO_DISPLAYED, false);
-    }
-
-    public static void setHamburgerPromoDisplayedBefore(Context context) {
-        getSharedPreferences(context).edit()
-                .putBoolean(PREFERENCE_KEY_HAMBURGER_PROMO_DISPLAYED, true)
-                .apply();
-        new BackupManager(context).dataChanged();
-    }
-
-    public static boolean getHamburgerMenuClickedBefore(Context context) {
-        return getSharedPreferences(context)
-                .getBoolean(PREFERENCE_KEY_HAMBURGER_MENU_CLICKED, false);
-    }
-
-    public static void setHamburgerMenuClickedBefore(Context context) {
-        getSharedPreferences(context).edit()
-                .putBoolean(PREFERENCE_KEY_HAMBURGER_MENU_CLICKED, true)
-                .apply();
-        new BackupManager(context).dataChanged();
-    }
-
-    public static boolean getHamburgerPromoTriggerActionHappenedBefore(Context context) {
-        return getSharedPreferences(context)
-                .getBoolean(PREFERENCE_KEY_HAMBURGER_PROMO_TRIGGER_ACTION_HAPPENED, false);
-    }
-
-    public static void setHamburgerPromoTriggerActionHappenedBefore(Context context) {
-        getSharedPreferences(context).edit()
-                .putBoolean(PREFERENCE_KEY_HAMBURGER_PROMO_TRIGGER_ACTION_HAPPENED, true)
-                .apply();
-        new BackupManager(context).dataChanged();
-    }
-
-    /**
-     * Show hamburger promo if:
-     * 1) Hamburger menu is never clicked before
-     * 2) Hamburger menu promo is never displayed before
-     * 3) There is at least one available user action
-     *      (for now, available user actions to trigger to displayed hamburger promo are:
-     *       a: QuickContact UI back to PeopleActivity
-     *       b: Search action back to PeopleActivity)
-     */
-    public static boolean getShouldShowHamburgerPromo(Context context) {
-        return !getHamburgerMenuClickedBefore(context)
-                && getHamburgerPromoTriggerActionHappenedBefore(context)
-                && !getHamburgerPromoDisplayedBefore(context);
-    }
 
     protected static SharedPreferences getSharedPreferences(Context context) {
         return context.getSharedPreferences(getSharedPreferencesFilename(context),

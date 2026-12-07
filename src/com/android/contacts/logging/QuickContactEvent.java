@@ -46,14 +46,6 @@ public final class QuickContactEvent {
         public static final int DIRECTORY = 3;
     }
 
-    public static final class CardType {
-        public static final int UNKNOWN_CARD = 0;
-        public static final int NO_CONTACT = 1;
-        public static final int CONTACT = 2;
-        public static final int RECENT = 3;
-        public static final int ABOUT = 4;
-        public static final int PERMISSION = 5;
-    }
 
     public static final class ActionType {
         public static final int UNKNOWN_ACTION = 0;

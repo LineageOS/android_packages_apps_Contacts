@@ -69,7 +69,6 @@ import com.android.contacts.preference.ContactsPreferences;
 import com.android.contacts.util.ContactDisplayUtils;
 import com.android.contacts.util.ContactPhotoUtils;
 import com.android.contacts.util.PermissionsUtil;
-import com.android.contactsbind.FeedbackHelper;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
@@ -594,12 +593,12 @@ public class ContactSaveService extends IntentService {
 
             } catch (RemoteException e) {
                 // Something went wrong, bail without success
-                FeedbackHelper.sendFeedback(this, TAG, "Problem persisting user edits", e);
+                Log.e(TAG, "Problem persisting user edits", e);
                 break;
 
             } catch (IllegalArgumentException e) {
                 // This is thrown by applyBatch on malformed requests
-                FeedbackHelper.sendFeedback(this, TAG, "Problem persisting user edits", e);
+                Log.e(TAG, "Problem persisting user edits", e);
                 showToast(R.string.contactSavedErrorToast);
                 break;
 
@@ -999,13 +998,13 @@ public class ContactSaveService extends IntentService {
                 }
             } catch (RemoteException e) {
                 // Something went wrong, bail without success
-                FeedbackHelper.sendFeedback(this, TAG,
+                Log.e(TAG,
                         "Problem persisting user edits for raw contact ID " +
                                 String.valueOf(rawContactId), e);
             } catch (OperationApplicationException e) {
                 // The assert could have failed because the contact is already in the group,
                 // just continue to the next contact
-                FeedbackHelper.sendFeedback(this, TAG,
+                Log.e(TAG,
                         "Assert failed in adding raw contact ID " +
                                 String.valueOf(rawContactId) + ". Already exists in group " +
                                 String.valueOf(groupId), e);
@@ -1535,7 +1534,7 @@ public class ContactSaveService extends IntentService {
             }
             return true;
         } catch (RemoteException | OperationApplicationException e) {
-            FeedbackHelper.sendFeedback(this, TAG,
+            Log.e(TAG,
                     "Failed to apply aggregation exception batch", e);
             showToast(R.string.contactSavedErrorToast);
             return false;
